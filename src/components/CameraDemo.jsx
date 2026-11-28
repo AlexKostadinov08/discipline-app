@@ -12,9 +12,9 @@ export default function CameraDemo({ onConfirm }) {
         if (!cameraRef.current || isTaking) return;
 
         setIsTaking(true);
-        
+
         try {
-            const result = await cameraRef.current.takePictureAsync({ quality: 0.5 });
+            const result = await cameraRef.current.takePictureAsync({ quality: 0.5, base64: true });
             setPhoto(result);
         } finally {
             setIsTaking(false);

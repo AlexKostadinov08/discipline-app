@@ -1,9 +1,10 @@
 import { supabase } from './supabase';
 import { toFriendlyError } from './tasksService';
+import { decode } from 'base64-arraybuffer';
 
-export async function uploadProof(userId, taskId, photoUri, note) {
+export async function uploadProof(userId, taskId, photoBase64, note) {
     const path = `${userId}/${taskId}/${Date.now()}.jpg`;
-    const arrayBuffer = await fetch(photoUri).then((res) => res.arrayBuffer());
+    const arrayBuffer = decode(photoBase64);
 
     const { error: uploadError } = await supabase.storage.from('proofs').upload(path, arrayBuffer, { contentType: 'image/jpeg' })
     if (uploadError) throw toFriendlyError(uploadError);

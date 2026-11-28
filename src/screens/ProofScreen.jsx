@@ -15,7 +15,7 @@ export default function ProofScreen({ route, navigation }) {
     const handleConfirm = async (photo) => {
         setIsUploading(true);
         try {
-            await uploadProof(user.id, taskId, photo.uri, null);
+            await uploadProof(user.id, taskId, photo.base64, null);
             navigation.goBack();
         } catch (err) {
             setIsUploading(false);
