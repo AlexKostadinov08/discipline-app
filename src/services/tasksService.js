@@ -3,7 +3,7 @@ import { supabase } from './supabase';
 const TASK_FIELDS =
     'id, title, description, category, difficulty, deadline, is_daily, is_active, created_at';
 
-function toFriendlyError(error) {
+export function toFriendlyError(error) {
     console.warn('Supabase error:', error);
 
     const message = error?.message ?? '';

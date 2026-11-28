@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { View, Text, Button, ActivityIndicator, Image, StyleSheet } from "react-native";
 import { CameraView, useCameraPermissions } from "expo-camera";
 
-export default function CameraDemo() {
+export default function CameraDemo({ onConfirm }) {
     const [permission, requestPermission] = useCameraPermissions();
     const cameraRef = useRef(null);
     const [photo, setPhoto] = useState(null);
@@ -11,6 +11,8 @@ export default function CameraDemo() {
     const takePhoto = async () => {
         if (!cameraRef.current || isTaking) return;
 
+        setIsTaking(true);
+        
         try {
             const result = await cameraRef.current.takePictureAsync({ quality: 0.5 });
             setPhoto(result);
@@ -37,13 +39,14 @@ export default function CameraDemo() {
             <View style={styles.wrapper}>
                 <Image source={{ uri: photo.uri }} style={styles.frame} />
                 <Button title="Retake" onPress={() => setPhoto(null)} />
+                <Button title="Use photo" onPress={() => onConfirm(photo)} />
             </View>
         )
     }
 
     return (
         <View style={styles.wrapper}>
-            <CameraView ref={cameraRef} style={styles.frame} face="back" />
+            <CameraView ref={cameraRef} style={styles.frame} facing="back" />
             <Button
                 title={isTaking ? "Taking Photo.." : "Take Photo"}
                 onPress={takePhoto}
