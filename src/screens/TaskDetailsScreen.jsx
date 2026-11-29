@@ -1,8 +1,9 @@
-import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useCallback, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 
 import { deleteTask, getTaskById } from '../services/tasksService';
+import { getProofByTask } from '../services/proofsService';
 import { getCategoryLabel } from '../constants/categories';
 import { formatDate } from '../utils/dates';
 
@@ -12,6 +13,7 @@ import PrimaryButton from '../components/PrimaryButton';
 export default function TaskDetailsScreen({ route, navigation }) {
     const { taskId } = route.params;
     const [task, setTask] = useState(null);
+    const [proofs, setProofs] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [isDeleting, setIsDeleting] = useState(false);
     const [error, setError] = useState(null);
@@ -19,8 +21,12 @@ export default function TaskDetailsScreen({ route, navigation }) {
     const loadTask = useCallback(async () => {
         try {
             setError(null);
-            const data = await getTaskById(taskId);
-            setTask(data);
+            const [taskData, proofsData] = await Promise.all([
+                getTaskById(taskId),
+                getProofByTask(taskId),
+            ]);
+            setTask(taskData);
+            setProofs(proofsData);
         } catch (err) {
             setError(err.message);
         } finally {
@@ -136,6 +142,20 @@ export default function TaskDetailsScreen({ route, navigation }) {
                     <Text style={styles.rowValue}>{formatDate(task.created_at)}</Text>
                 </View>
             </View>
+
+            <Text style={styles.sectionTitle}>Proofs ({proofs.length})</Text>
+            {proofs.length === 0 ? (
+                <Text style={styles.emptyText}>No proofs yet. Take the first one!</Text>
+            ) : (
+                <View style={styles.grid}>
+                    {proofs.map((proof) => (
+                        <View key={proof.id} style={styles.gridItem}>
+                            <Image source={{ uri: proof.url }} style={styles.photo} />
+                            <Text style={styles.photoDate}>{formatDate(proof.created_at)}</Text>
+                        </View>
+                    ))}
+                </View>
+            )}
 
             <View style={styles.actions}>
                 <PrimaryButton
@@ -264,6 +284,39 @@ const styles = StyleSheet.create({
     },
     barFilled: {
         backgroundColor: colors.accent,
+    },
+    sectionTitle: {
+        fontSize: 18,
+        fontWeight: '800',
+        color: colors.text,
+        marginTop: 8,
+        marginBottom: 12,
+    },
+    emptyText: {
+        fontSize: 15,
+        color: colors.muted,
+        marginBottom: 16,
+    },
+    grid: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        gap: 10,
+        marginBottom: 16,
+    },
+    gridItem: {
+        width: '31%',
+    },
+    photo: {
+        width: '100%',
+        aspectRatio: 3 / 4,
+        borderRadius: 8,
+        backgroundColor: colors.surface,
+    },
+    photoDate: {
+        fontSize: 12,
+        color: colors.muted,
+        marginTop: 4,
+        textAlign: 'center',
     },
     actions: {
         gap: 12,
