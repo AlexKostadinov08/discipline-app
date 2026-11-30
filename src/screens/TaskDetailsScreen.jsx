@@ -1,9 +1,9 @@
-import { ActivityIndicator, Alert, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useCallback, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 
 import { deleteTask, getTaskById } from '../services/tasksService';
-import { getProofByTask } from '../services/proofsService';
+import { deleteProof, getProofByTask } from '../services/proofsService';
 import { getCategoryLabel } from '../constants/categories';
 import { formatDate } from '../utils/dates';
 
@@ -16,6 +16,7 @@ export default function TaskDetailsScreen({ route, navigation }) {
     const [proofs, setProofs] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [isDeleting, setIsDeleting] = useState(false);
+    const [deletingProofId, setDeletingProofId] = useState(null);
     const [error, setError] = useState(null);
 
     const loadTask = useCallback(async () => {
@@ -63,6 +64,29 @@ export default function TaskDetailsScreen({ route, navigation }) {
             [
                 { text: 'Cancel', style: 'cancel' },
                 { text: 'Delete', style: 'destructive', onPress: handleDelete },
+            ]
+        );
+    };
+
+    const handleDeleteProof = async (proof) => {
+        setDeletingProofId(proof.id);
+        try {
+            await deleteProof(proof);
+            setProofs((prev) => prev.filter((item) => item.id !== proof.id));
+        } catch (err) {
+            Alert.alert('Error', err.message);
+        } finally {
+            setDeletingProofId(null);
+        }
+    };
+
+    const confirmDeleteProof = (proof) => {
+        Alert.alert(
+            'Delete proof',
+            `Delete the proof from ${formatDate(proof.created_at)}?`,
+            [
+                { text: 'Cancel', style: 'cancel' },
+                { text: 'Delete', style: 'destructive', onPress: () => handleDeleteProof(proof) },
             ]
         );
     };
@@ -144,15 +168,26 @@ export default function TaskDetailsScreen({ route, navigation }) {
             </View>
 
             <Text style={styles.sectionTitle}>Proofs ({proofs.length})</Text>
+            {proofs.length > 0 ? (
+                <Text style={styles.hint}>Hold a photo to delete it</Text>
+            ) : null}
             {proofs.length === 0 ? (
                 <Text style={styles.emptyText}>No proofs yet. Take the first one!</Text>
             ) : (
                 <View style={styles.grid}>
                     {proofs.map((proof) => (
-                        <View key={proof.id} style={styles.gridItem}>
+                        <Pressable
+                            key={proof.id}
+                            onLongPress={() => confirmDeleteProof(proof)}
+                            disabled={deletingProofId === proof.id}
+                            style={[
+                                styles.gridItem,
+                                deletingProofId === proof.id && styles.gridItemDeleting,
+                            ]}
+                        >
                             <Image source={{ uri: proof.url }} style={styles.photo} />
                             <Text style={styles.photoDate}>{formatDate(proof.created_at)}</Text>
-                        </View>
+                        </Pressable>
                     ))}
                 </View>
             )}
@@ -290,6 +325,11 @@ const styles = StyleSheet.create({
         fontWeight: '800',
         color: colors.text,
         marginTop: 8,
+        marginBottom: 4,
+    },
+    hint: {
+        fontSize: 13,
+        color: colors.muted,
         marginBottom: 12,
     },
     emptyText: {
@@ -305,6 +345,9 @@ const styles = StyleSheet.create({
     },
     gridItem: {
         width: '31%',
+    },
+    gridItemDeleting: {
+        opacity: 0.4,
     },
     photo: {
         width: '100%',

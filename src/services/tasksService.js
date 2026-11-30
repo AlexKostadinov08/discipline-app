@@ -62,7 +62,20 @@ export async function updateTask(taskId, changes) {
 }
 
 export async function deleteTask(taskId) {
+    const { data: proofs } = await supabase
+        .from('proofs')
+        .select('photo_path')
+        .eq('task_id', taskId);
+
     const { error } = await supabase.from('tasks').delete().eq('id', taskId);
 
     if (error) throw toFriendlyError(error);
+
+    const paths = (proofs ?? []).map((proof) => proof.photo_path);
+
+    if (paths.length > 0) {
+        const { error: removeError } = await supabase.storage.from('proofs').remove(paths);
+
+        if (removeError) console.warn('Could not remove proof photos:', removeError);
+    }
 }

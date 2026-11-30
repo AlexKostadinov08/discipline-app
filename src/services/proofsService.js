@@ -38,3 +38,29 @@ export async function getProofByTask(taskId) {
 
     return proofs.map((proof, index) => ({ ...proof, url: urls[index].signedUrl }))
 }
+
+export async function deleteProof(proof) {
+    const { error: deleteError } = await supabase
+        .from('proofs')
+        .delete()
+        .eq('id', proof.id);
+
+    if (deleteError) throw toFriendlyError(deleteError);
+
+    const { error: removeError } = await supabase.storage
+        .from('proofs')
+        .remove([proof.photo_path]);
+
+    if (removeError) console.warn('Could not remove proof photo:', removeError);
+}
+
+export async function getProofsMeta() {
+    const { data: proofs, error } = await supabase
+        .from('proofs')
+        .select('task_id, created_at')
+    
+    if (error) throw toFriendlyError(error);
+    if (proofs.length === 0) return [];
+г
+    return proofs
+}
