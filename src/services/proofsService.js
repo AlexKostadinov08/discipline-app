@@ -57,10 +57,9 @@ export async function deleteProof(proof) {
 export async function getProofsMeta() {
     const { data: proofs, error } = await supabase
         .from('proofs')
-        .select('task_id, created_at')
-    
+        .select('task_id, created_at');
+
     if (error) throw toFriendlyError(error);
-    if (proofs.length === 0) return [];
-г
-    return proofs
+
+    return proofs;
 }

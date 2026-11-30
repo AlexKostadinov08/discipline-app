@@ -8,4 +8,5 @@ export const colors = {
     onPrimary: '#FFFFFF',
     accent: '#E4572E',
     danger: '#C62828',
+    success: '#2E7D32',
 };

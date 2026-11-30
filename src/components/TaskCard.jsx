@@ -3,7 +3,13 @@ import { getCategoryLabel } from '../constants/categories';
 import { formatDate } from '../utils/dates';
 import { colors } from '../constants/theme';
 
-export default function TaskCard({ task, onPress }) {
+const STATUS_LABELS = {
+    done: 'Done',
+    pending: 'To do',
+    overdue: 'Overdue',
+};
+
+export default function TaskCard({ task, onPress, status }) {
     const schedule = task.is_daily
         ? 'Every day'
         : task.deadline
@@ -21,7 +27,15 @@ export default function TaskCard({ task, onPress }) {
         >
             <View style={styles.row}>
                 <Text style={styles.category}>{getCategoryLabel(task.category)}</Text>
-                {!task.is_active ? <Text style={styles.paused}>Paused</Text> : null}
+                {status ? (
+                    <View style={[styles.status, styles[`status_${status}`]]}>
+                        <Text style={[styles.statusText, styles[`statusText_${status}`]]}>
+                            {STATUS_LABELS[status]}
+                        </Text>
+                    </View>
+                ) : !task.is_active ? (
+                    <Text style={styles.paused}>Paused</Text>
+                ) : null}
             </View>
 
             <Text style={styles.title} numberOfLines={2}>
@@ -66,6 +80,35 @@ const styles = StyleSheet.create({
     paused: {
         fontSize: 12,
         color: colors.muted,
+    },
+    status: {
+        borderRadius: 999,
+        paddingHorizontal: 10,
+        paddingVertical: 3,
+        borderWidth: 1,
+    },
+    status_done: {
+        backgroundColor: colors.success,
+        borderColor: colors.success,
+    },
+    status_pending: {
+        borderColor: colors.muted,
+    },
+    status_overdue: {
+        borderColor: colors.danger,
+    },
+    statusText: {
+        fontSize: 12,
+        fontWeight: '700',
+    },
+    statusText_done: {
+        color: colors.onPrimary,
+    },
+    statusText_pending: {
+        color: colors.muted,
+    },
+    statusText_overdue: {
+        color: colors.danger,
     },
     title: {
         fontSize: 17,
