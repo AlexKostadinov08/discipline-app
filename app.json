@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "discipline-app",
+    "name": "Discipline",
     "slug": "discipline-app",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -16,10 +16,9 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "package": "com.anonymous.disciplineapp",
+      "package": "com.alexkostadinov.discipline",
       "permissions": [
-        "android.permission.CAMERA",
-        "android.permission.RECORD_AUDIO"
+        "android.permission.CAMERA"
       ]
     },
     "web": {
@@ -30,7 +29,8 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "The camera is needed to take photo proof of your finished tasks"
+          "cameraPermission": "The camera is needed to take photo proof of your finished tasks",
+          "recordAudioAndroid": false
         }
       ],
       "@react-native-community/datetimepicker",
