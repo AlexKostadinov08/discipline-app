@@ -6,7 +6,7 @@ This is an app idea of mine which involves taking proof photos of your daily tas
 
 ## Links
 
-* EAS - [Link](LINK_EAS_BUILD_PAGE)
+* EAS - [Link](https://expo.dev/accounts/alexkostadinov08/projects/discipline-app/builds/a80722c4-4717-4329-9621-4158eb9c15cd)
 * Download - [APK](LINK_EAS_APK)
 * Release - [Page](https://github.com/AlexKostadinov08/discipline-app/releases/tag/v1.0.0)
 * Release - [APK](LINK_RELEASE_APK)
