@@ -9,7 +9,7 @@ This is an app idea of mine which involves taking proof photos of your daily tas
 * EAS - [Link](https://expo.dev/accounts/alexkostadinov08/projects/discipline-app/builds/a80722c4-4717-4329-9621-4158eb9c15cd)
 * Download - [APK](https://expo.dev/artifacts/eas/mdz46_iutfsFWgkMlEIG3p6nKUnWNTNm7u3ETCJ2fA8.apk)
 * Release - [Page](https://github.com/AlexKostadinov08/discipline-app/releases/tag/v1.0.0)
-* Release - [APK](LINK_RELEASE_APK)
+* Release - [APK](https://github.com/AlexKostadinov08/discipline-app/releases/download/v1.0.0/Discipline-v1.0.0.apk)
 
 Test account: `testov@testov.com` / `asd123` (or just register a new one, there's no email confirmation)
 
