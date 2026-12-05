@@ -5,7 +5,7 @@ import { uploadProof } from '../services/proofsService';
 import { useAuth } from '../contexts/AuthContext';
 import { colors } from '../constants/theme';
 
-import CameraDemo from '../components/CameraDemo';
+import ProofCamera from '../components/ProofCamera';
 
 export default function ProofScreen({ route, navigation }) {
     const { taskId } = route.params;
@@ -34,7 +34,7 @@ export default function ProofScreen({ route, navigation }) {
 
     return (
         <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-            <CameraDemo onConfirm={handleConfirm} />
+            <ProofCamera onConfirm={handleConfirm} />
         </ScrollView>
     );
 }
