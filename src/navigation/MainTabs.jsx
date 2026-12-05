@@ -31,7 +31,7 @@ export default function MainTabs() {
             <Tab.Screen
                 name="ProfileTab"
                 component={ProfileScreen}
-                options={{ title: 'Profile', headerShown: true }}
+                options={{ title: 'Profile' }}
             />
         </Tab.Navigator>
     );

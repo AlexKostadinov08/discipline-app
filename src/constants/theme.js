@@ -9,4 +9,9 @@ export const colors = {
     accent: '#E4572E',
     danger: '#C62828',
     success: '#2E7D32',
+    onDark: '#F6F5F2',
+    onDarkMuted: 'rgba(246, 245, 242, 0.7)',
+    glass: 'rgba(255, 255, 255, 0.10)',
+    glassBorder: 'rgba(255, 255, 255, 0.22)',
+    dangerOnDark: '#FF8A80',
 };
